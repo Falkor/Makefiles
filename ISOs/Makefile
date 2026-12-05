@@ -1,6 +1,6 @@
 ##################################################################################
 # Makefile - Configuration file for GNU make (http://www.gnu.org/software/make/)
-# Time-stamp: <Fri 2026-07-17 16:00 svarrette>
+# Time-stamp: <Thu 2026-12-03 10:35 svarrette>
 ##################################################################################
 # Copyright (c) 2023-2026 Sebastien Varrette
 # Latest version of this Makefile: see
@@ -56,7 +56,7 @@ UBUNTU_SERVER_ISO_URL = '$(UBUNTU_MIRROR)/ubuntu-$(UBUNTU_VERSION)-live-server-$
 UBUNTU_CHECKSUMS      = '$(UBUNTU_MIRROR)/SHA256SUMS'
 UBUNTU_CHECKSUMS_SIGN = '$(UBUNTU_MIRROR)/SHA256SUMS.gpg'
 
-FEDORA_VERSION = 44-1.7
+FEDORA_VERSION = 45-1.4
 FEDORA_VERSION_MAJOR	= $(shell echo $(FEDORA_VERSION) | sed "s/^\([0-9]*\)-[0-9\.]*/\1/")
 FEDORA_ARCH    = x86_64
 FEDORA_MIRROR_BASEURL  = 'https://download.fedoraproject.org/pub/fedora/linux/releases/$(FEDORA_VERSION_MAJOR)/'
@@ -370,6 +370,9 @@ clean-ubuntu: clean-ubuntu-checksums __clean-iso-ubuntu __clean-iso-ubuntu-serve
 ########## Fedora (Workstation and Server) ###########
 ######################################################
 fedora: fetch-fedora-iso check-fedora-iso
+fedora-workstation: fedora
+fedora-server: fetch-fedora-server-iso check-fedora-server-iso
+fedora-silverblue: fetch-fedora-silverblue-iso check-fedora-silverblue-iso
 
 fetch-fedora-iso: fetch-fedora-workstation-iso fetch-fedora-server-iso fetch-fedora-silverblue-iso
 fetch-fedora-workstation-iso: __fetch-iso-fedora           __fetch-iso-fedora-checksum            fetch-fedora-gpg-keys
